@@ -472,7 +472,7 @@ AFTERCARE_PAGES = [
 },
 
 {
- "slug": "o-shot", "name": "O-Shot", "title": "O-Shot Aftercare",
+ "slug": "v-renew", "name": "V-Renew PRP", "title": "V-Renew PRP Aftercare",
  "tagline": "Proper aftercare helps support healing, comfort, and optimal results.",
  "blocks": [
    ("First 24&ndash;72 Hours", [
@@ -500,7 +500,7 @@ AFTERCARE_PAGES = [
 },
 
 {
- "slug": "p-shot", "name": "P-Shot", "title": "P-Shot Aftercare",
+ "slug": "p-renew", "name": "P-Renew PRP", "title": "P-Renew PRP Aftercare",
  "tagline": "Following these aftercare instructions helps support healing and optimize your results.",
  "blocks": [
    ("First 24&ndash;72 Hours", [

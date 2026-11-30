@@ -41,7 +41,7 @@ GROUPS = [
  ("Skin &amp; Laser", ["co2-laser", "morpheus8", "opus-plasma",
                        "pico-resurfacing", "hydrafacial", "chemical-peel", "forma"]),
  ("Laser Removal", ["laser-hair-removal", "tattoo-removal", "laser-toenail-fungus", "waxing"]),
- ("Wellness &amp; Intimate Health", ["hormone-pellets", "alma-duo", "o-shot", "p-shot", "vtone"]),
+ ("Wellness &amp; Intimate Health", ["hormone-pellets", "alma-duo", "v-renew", "p-renew", "vtone"]),
  ("Hair, Lashes &amp; Brows", ["alma-ted", "brow-tint-lamination", "lash-lift-tint"]),
 ]
 

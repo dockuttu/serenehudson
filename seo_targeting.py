@@ -50,7 +50,7 @@ PAGES = {'/': ('Med Spa in Hudson, OH | Near Cleveland & Akron | Serene', 'Physi
  '/iv-therapy/': (None, 'IV hydration, vitamin and NAD+ drips in Hudson, OH, serving Cleveland and Akron. Physician-supervised IV wellness.'),
  '/aftercare/botox/': (None, 'Botox aftercare from Serene Med Spa Hudson: what to do and avoid in the first 24 hours, when results appear and when to call us.'),
  '/aftercare/dermal-filler/': (None, 'Dermal filler aftercare from Serene Med Spa Hudson: swelling and bruising tips, activities to avoid, and warning signs that need a call.'),
- '/aftercare/o-shot/': (None, 'O-Shot aftercare from Serene Med Spa Hudson: comfort tips, activity guidance, what is normal after treatment and when to contact us.')}
+ '/aftercare/v-renew/': (None, 'O-Shot aftercare from Serene Med Spa Hudson: comfort tips, activity guidance, what is normal after treatment and when to contact us.')}
 
 # ---- Define + OptimasMAX + Forma (Sep 28, 2026) ----
 PAGES.update({

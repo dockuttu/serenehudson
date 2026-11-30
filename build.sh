@@ -99,5 +99,8 @@ python3 build_offer_lp.py bundle/site hudson
 echo "==> Women's intimate-wellness pages: hide promo + deal bars, add consult/price line, phone Book Now -> private consult (Nov 10 2026)"
 python3 private_pages_focus.py bundle/site
 
+echo "==> Remove CMA trademark names (O-Shot, P-Shot, Vampire Facial) from the built site (trademark notice, Nov 30 2026)"
+python3 tm_scrub.py bundle/site
+
 echo "==> Lead forms post to the serenemedspas.com /api/lead relay, not Zoho directly (bot filter, Nov 9 2026; must stay last)"
 python3 lead_relay_rewrite.py bundle/site

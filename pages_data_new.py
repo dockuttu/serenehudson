@@ -332,7 +332,7 @@ PAGES2 = [
    ("Does it hurt?","We numb the skin first, so most people are comfortable. You may feel light pressure or vibration during treatment."),
    ("How many sessions will I need?","A series spaced a few weeks apart usually gives the best results, especially for scarring and texture. We&rsquo;ll tailor a plan."),
    ("Is there downtime?","Expect mild redness for a day or two, similar to a light sunburn. Most people return to normal activities quickly."),
-   ("What is a &lsquo;vampire facial&rsquo;?","It&rsquo;s a nickname for microneedling with PRP, because it uses components from your own blood to boost your skin&rsquo;s renewal."),
+   ("What is microneedling with PRP?","It&rsquo;s microneedling combined with platelet-rich plasma (PRP) from your own blood, applied to the skin to boost its renewal."),
  ],
  "related":["morpheus8","fillers","botox"],
  "ctah2":"Ready to renew your skin?",
