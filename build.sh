@@ -92,6 +92,8 @@ echo "==> ABIM board-certification badge in every footer (after v2_merge, which 
 python3 abim_badge.py bundle/site
 echo "==> HIPAA-compliant patient forms badge in every footer (after v2_merge, which rebuilds the shell)"
 python3 hipaa_badge.py bundle/site /privacy-practices/ || echo "!!! hipaa_badge failed (continuing)" >&2
+echo "==> LegitScript certification seal in every footer (just below the HIPAA badge)"
+python3 legitscript_seal.py bundle/site || echo "!!! legitscript_seal failed (continuing)" >&2
 
 echo "==> Offer landing pages for Google Ads (stripped-down, noindex; must run LAST)"
 python3 build_offer_lp.py bundle/site hudson
