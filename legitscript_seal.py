@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""legitscript_seal.py - add the official LegitScript certification seal to every page footer.
+"""legitscript_seal.py - add the official LegitScript certification seal to every page footer,
+and (Dec 14 2026, Robin's request) a small seal next to the main Book buttons on each page.
 
     python3 legitscript_seal.py bundle/site
 
@@ -10,6 +11,7 @@ page for serenemedspas.com. Runs after hipaa_badge.py and sits just below that b
 The same file is copied into serenehudson and serenebarboursville. Idempotent.
 """
 import os
+import re
 import sys
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else "bundle/site"
@@ -32,13 +34,62 @@ BLOCK = (
 ) % (MARKER, SEAL)
 
 
+VERIFY = "https://www.legitscript.com/websites/?checker_keywords=serenemedspas.com"
+
+# Small trust chip placed on its own line just under a row of buttons that includes a Book button
+# (same official seal image, not resized). The outer div is block-level so it inherits the row's
+# alignment (centered sections stay centered); flex-basis:100% drops it to a new line inside flex rows.
+CTA_MARK = "ls-cta-seal"
+CTA_CHIP = (
+    '<div class="%s" style="flex-basis:100%%;width:100%%;margin:16px 0 0">'
+    '<span style="display:inline-flex;align-items:center;gap:10px;vertical-align:middle;text-align:left;'
+    'font-size:15px;font-weight:600;line-height:1.3;color:inherit">%s'
+    '<span><strong>LegitScript Certified</strong><br>'
+    '<a href="%s" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:600">'
+    'Verify our certification</a></span></span></div>'
+) % (CTA_MARK, SEAL, VERIFY)
+
+# Any button-styled link, and the subset that books (Mangomint booking or the on-page #book section).
+ANY_BTN = re.compile(r'<a\b[^>]*class="[^"]*\bbtn\b[^"]*"[^>]*>(?:(?!</a>).){0,200}</a>', re.S | re.I)
+IS_BOOK = re.compile(r'href="(?:https://booking\.mangomint\.com/[^"]*|/?#book)"', re.I)
+GAP = re.compile(r'^\s*$')
+MAX_GROUPS = 3
+
+
+def inject_cta(doc):
+    """Put CTA_CHIP under up to MAX_GROUPS button rows (below the site header) that contain a Book button."""
+    if CTA_MARK in doc:
+        return doc, False
+    start = doc.find("</header>")
+    start = start + 9 if start != -1 else 0
+    end = doc.rfind("<footer")
+    end = end if end != -1 else len(doc)
+    groups = []   # [start, end, has_book]
+    for m in ANY_BTN.finditer(doc, start, end):
+        book = bool(IS_BOOK.search(m.group(0)[:m.group(0).find(">") + 1]))
+        if groups and GAP.match(doc[groups[-1][1]:m.start()]):
+            groups[-1][1] = m.end(); groups[-1][2] = groups[-1][2] or book
+        else:
+            groups.append([m.start(), m.end(), book])
+    groups = [g for g in groups if g[2]][:MAX_GROUPS]
+    if not groups:
+        return doc, False
+    out, last = [], 0
+    for _, e, _b in groups:
+        out.append(doc[last:e]); out.append(CTA_CHIP); last = e
+    out.append(doc[last:])
+    return "".join(out), True
+
+
 def inject(doc):
-    if MARKER in doc:
-        return doc, False
-    i = doc.rfind("</footer>")
-    if i == -1:
-        return doc, False
-    return doc[:i] + BLOCK + doc[i:], True
+    changed = False
+    if MARKER not in doc:
+        i = doc.rfind("</footer>")
+        if i != -1:
+            doc = doc[:i] + BLOCK + doc[i:]
+            changed = True
+    doc, c2 = inject_cta(doc)
+    return doc, (changed or c2)
 
 
 def main():
