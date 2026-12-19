@@ -68,6 +68,7 @@ python3 seo_polish.py bundle/site
 python3 seo_tech.py bundle/site      # schema cleanup + founder entities, default og:image, branded 404
 python3 form_guard_inject.py bundle/site   # spam screening on lead forms + popup source tag
 python3 local_sections.py bundle/site     # location-specific block on the top treatment pages
+python3 hudson_copy.py bundle/site        # Hudson-written copy on the 10 most-searched treatment pages (Dec 2026 SEO: stop mirroring Barboursville)
 python3 review_cta_inject.py bundle/site   # Google review ask at the end of every aftercare block
 python3 ultherapy_results.py bundle/site   # Ultherapy PRIME before/after (Merz photos)
 python3 lip_results.py bundle/site       # Lip filler before/after (Serene patients, Nov 2026)
