@@ -285,7 +285,7 @@ _GAP_PAGES = [
  ],
  "related":["hormone-optimization","mens-sexual-wellness","alma-duo"],
  "pricing_html":_price_block("Pricing","Men&rsquo;s testosterone therapy pricing",
-    ([("Bi&ouml;te Pellet Insertion &mdash; Men","$650","Every 4&ndash;6 months; dosed to your labs")] if not _BV else [("Bi&ouml;te Pellets &mdash; Men T100","$465","Every 4&ndash;6 months"),("Bi&ouml;te Pellets &mdash; Men T200","$645","Higher dose; every 4&ndash;6 months")]) +
+    ([("Bi&ouml;te Pellets &mdash; Men T100","$465","Every 4&ndash;6 months; dosed to your labs"),("Bi&ouml;te Pellets &mdash; Men T200","$645","Higher dose; every 4&ndash;6 months")]) +
     [("Lab Panels","Billed by Labcorp","Insurance usually applies"),("Consultation","Complimentary","")]),
  "ctah2":"Ready to get your edge back?","ctapara":"Book a complimentary low-T consultation with our Hudson physicians.",
 },
