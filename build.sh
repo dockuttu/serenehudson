@@ -109,5 +109,8 @@ python3 tm_scrub.py bundle/site
 echo "==> Consult form thank-you leads with a Pick My Time booking button on every page (Dec 2026)"
 python3 consult_book_first.py
 
+echo "==> The Long View weekly-note sign-up box on the home and longevity pages (Dec 2026)"
+python3 journal_signup.py bundle/site serenemedspas.com "" longevity
+
 echo "==> Lead forms post to the serenemedspas.com /api/lead relay, not Zoho directly (bot filter, Nov 9 2026; must stay last)"
 python3 lead_relay_rewrite.py bundle/site
