@@ -317,8 +317,10 @@ CONSULT_SECTION = '''<section class="consult" id="consult">
       </form>
       <div class="zf-done" id="zf-done" hidden>
         <div class="zf-done-icon">&#10003;</div>
-        <h3>Thank you &mdash; we got your request.</h3>
-        <p>A member of our team will reach out within one business day. Prefer not to wait? <a href="%(book)s" target="_blank" rel="noopener">Book online now</a> or call <a href="%(tel)s">%(phone)s</a>.</p>
+        <h3>You&rsquo;re in &mdash; pick your time now.</h3>
+        <p>We have your request. Choosing a time takes about a minute.</p>
+        <p><a class="btn zf-book" href="%(book)s" target="_blank" rel="noopener" style="display:inline-block;font-size:1.1rem;padding:16px 34px;margin:6px 0 10px">Pick My Time &rsaquo;</a></p>
+        <p style="font-size:.92em;opacity:.85">Prefer to talk first? We&rsquo;ll also reach out within one business day, or call <a href="%(tel)s">%(phone)s</a>.</p>
       </div>
     </div>
   </div>
