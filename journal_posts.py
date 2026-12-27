@@ -145,7 +145,7 @@ JOURNAL = [
   "cat_link": "/inbody-body-scan/",
   "excerpt": "A pound of muscle and a pound of fat weigh the same. They just take up very different amounts of space, which is why two people at the same weight can look and feel completely different.",
   "img": "https://blog.serenemedspas.com/img/serene-hudson-front-desk.jpg",
-  "img_alt": "The front desk at Serene Med Spa in Hudson, Ohio, where free InBody body composition scans are offered",
+  "img_alt": "The front desk at Serene Med Spa in Hudson, Ohio, where InBody body composition scans are offered",
   "date": "2026-11-10",
   "date_h": "November 10, 2026",
   "loc": "hudson"
@@ -190,7 +190,7 @@ JOURNAL = [
   "cat_link": "/inbody-body-scan/",
   "excerpt": "At 25 percent, a quarter of your weight is fat. For many women that&rsquo;s a healthy number. For men it&rsquo;s the point where health risks start to climb.",
   "img": "https://blog.serenemedspas.com/img/free-inbody-scan-serene.jpg",
-  "img_alt": "Free InBody body scan at Serene Med Spa: muscle, body fat and body water",
+  "img_alt": "InBody body scan at Serene Med Spa: muscle, body fat and body water",
   "date": "2026-11-10",
   "date_h": "November 10, 2026",
   "loc": "hudson"
