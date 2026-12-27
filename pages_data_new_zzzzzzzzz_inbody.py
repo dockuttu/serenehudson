@@ -47,7 +47,7 @@ _IB_PAGE = {
  "eyebrow":"InBody 580 &middot; Body Composition &middot; Hudson, OH","h1":"InBody Body Scan in Hudson, Ohio",
  "hero":("Your scale shows one number. An InBody scan shows what&rsquo;s behind it: muscle, body fat and body water, arm by arm and leg by leg. "
          "It takes about a minute, you get a printout to keep, and it&rsquo;s $25 (free for members and current patients)."),
- "trust":["Always Free","About 1 Minute","Printed Results","No Needles, No Undressing"],
+ "trust":["$25 &middot; Free for Members","About 1 Minute","Printed Results","No Needles, No Undressing"],
  "introh2":"Weight is only part of the story",
  "introlead":("Two people can weigh the same and have very different amounts of muscle and fat. When you&rsquo;re losing weight, the scale "
               "can&rsquo;t tell you whether you&rsquo;re losing fat, muscle or water. An InBody scan can."),
