@@ -6,6 +6,10 @@ URL="https://hudson.serenemedspas.com/before-after/"
 # category -> (service_link, [ (img, title, desc, link) ])
 CATS = [
  ("Lip Filler", "/lip-filler/", [
+   ("ba-lip-ultra-1syr-front.jpg", "Juv&eacute;derm Ultra XC &mdash; 1 Syringe Lip Filler",
+    "Soft volume, shape and hydration with one syringe of Juv&eacute;derm Ultra XC, without looking overdone. After photo taken right after treatment; mild swelling is normal and lips settle over 1&ndash;2 weeks.", "/lip-filler/", "See treatment"),
+   ("ba-lip-ultra-1syr-profile.jpg", "Juv&eacute;derm Ultra XC &mdash; 1 Syringe, Profile",
+    "Same patient from the side: more projection that still looks natural. After photo taken right after treatment.", "/lip-filler/", "See treatment"),
    ("ba-lip-fuller-front.jpg", "Lip Filler &mdash; Fuller, Smoother Lips",
     "Volume added to both lips and fine vertical lip lines softened, keeping a natural shape. After photo taken right after treatment; mild swelling is normal.", "/lip-filler/#lip-results", "See more angles"),
    ("ba-lip-define-front.jpg", "Lip Filler &mdash; Natural Volume &amp; Definition",
@@ -37,9 +41,20 @@ CATS = [
 
 def _slug(t): return "gal-"+re.sub(r'[^a-z0-9]+','-', re.sub(r'&[a-z]+;','',t).lower()).strip('-')
 
+# full post-style images (1080x1350, text built in): shown whole, with a WebP version for speed
+TALL = {"ba-lip-ultra-1syr-front.jpg": "Lip filler before and after with 1 syringe of Juv&eacute;derm Ultra XC at Serene Med Spa",
+        "ba-lip-ultra-1syr-profile.jpg": "Lip filler profile before and after showing natural projection, Serene Med Spa"}
+
 def _cards(items):
     out=[]
     for img,title,desc,link,cta in items:
+        if img in TALL:
+            out.append(
+              '<figure class="res res-tall reveal"><picture><source srcset="/img/%s" type="image/webp">'
+              '<img loading="lazy" src="/img/%s" alt="%s" width="1080" height="1350"></picture>'
+              '<figcaption><b>%s</b><span>%s</span>'
+              '<a href="%s">%s &#8250;</a></figcaption></figure>' % (img[:-4]+".webp", img, TALL[img], title, desc, link, cta))
+            continue
         out.append(
           '<figure class="res reveal">'
           '<img loading="lazy" src="/img/%s" alt="%s before and after at Serene Med Spa Hudson">'
@@ -77,6 +92,7 @@ HTML=f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<style>.gal-grid .res-tall img{{height:auto;max-height:none}}</style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
